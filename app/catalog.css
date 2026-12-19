@@ -1,0 +1,399 @@
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.25vw, 18px);
+  animation: enter 0.4s ease-out;
+}
+
+.project-card {
+  --pad: clamp(21px, 1.9vw, 28px);
+  position: relative;
+  container-type: inline-size;
+  grid-column: span 2;
+  border-radius: 20px;
+  background: #141416;
+}
+
+.card-link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: inherit;
+  padding: var(--pad);
+  box-shadow: inset 0 0 0 1px #ffffff16;
+  transition:
+    box-shadow 0.35s,
+    background-color 0.35s;
+}
+
+.card-art {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin-right: 6px;
+  filter: saturate(0.18) contrast(0.86) brightness(0.93);
+  transition:
+    filter 0.45s,
+    transform 0.65s cubic-bezier(0.18, 0.75, 0.22, 1);
+}
+
+.card-link h3,
+.project-details h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  color: #eeeef1;
+  font-size: clamp(23px, 1.82vw, 28px);
+  letter-spacing: -0.042em;
+  line-height: 1.2;
+  font-weight: 540;
+}
+.card-link h3 svg {
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  color: #92929c;
+  transition:
+    color 0.3s,
+    transform 0.4s;
+}
+.card-link p {
+  margin: 15px 0 24px;
+  color: #aaaab4;
+  font-size: clamp(15px, 1.1vw, 16px);
+  letter-spacing: -0.012em;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1001px) {
+  .project-card[data-wide="true"] {
+    grid-column: span 3;
+    --art-size: clamp(68px, 6vw, 88px);
+  }
+  [data-wide="true"] .card-art {
+    position: absolute;
+    top: calc(var(--pad) + 10px);
+    right: calc(var(--pad) + 8px);
+    width: var(--art-size);
+    height: var(--art-size);
+    margin: 0;
+  }
+  [data-wide="true"] .card-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle, #becbff30 0.8px, transparent 1px) center / 8px 8px;
+    mask-image: radial-gradient(ellipse 32% 65% at 86% 22%, black, transparent);
+  }
+  [data-wide="true"] .card-link h3 {
+    font-size: clamp(28px, 2.25vw, 34px);
+  }
+  [data-wide="true"] .card-link p {
+    max-width: min(23em, calc(100% - var(--art-size) - 42px));
+    margin: 12px 0 30px;
+  }
+}
+
+.card-stats,
+.card-stats > span,
+.card-actions,
+.card-actions > *,
+.card-install button,
+.install,
+.package-install,
+.package-install a {
+  display: flex;
+  align-items: center;
+}
+.card-stats {
+  gap: 14px;
+  min-height: 36px;
+  margin-top: auto;
+  font: 12px var(--mono);
+  color: #c4c4ce;
+  letter-spacing: -0.035em;
+}
+.card-stats > span {
+  gap: 6px;
+}
+.card-stats svg {
+  width: 15px;
+  height: 15px;
+  color: #9797a3;
+}
+.card-actions {
+  pointer-events: none;
+  position: absolute;
+  bottom: var(--pad);
+  right: var(--pad);
+  gap: 1px;
+}
+.card-actions > * {
+  pointer-events: auto;
+  color: #d5d5dc;
+}
+.card-actions a,
+.card-install button {
+  justify-content: center;
+  height: 36px;
+  border-radius: 9px;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.card-actions a {
+  width: 34px;
+}
+.card-actions a svg {
+  width: 17px;
+  height: 17px;
+}
+.card-install {
+  margin-left: 6px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #ffffff1a;
+  background: #ffffff08;
+  font-size: 13px;
+  font-weight: 500;
+}
+.card-install button:first-child {
+  gap: 6px;
+  width: 84px;
+}
+.card-install button:not(:only-child):first-child {
+  width: 59px;
+  border-radius: 9px 0 0 9px;
+}
+.card-install button:not(:only-child):first-child svg {
+  display: none;
+}
+.card-install button + button {
+  width: 27px;
+  border-left: 1px solid #ffffff1a;
+  border-radius: 0 9px 9px 0;
+}
+.card-actions a:hover,
+.card-install button:hover {
+  background: #ffffff19;
+  color: white;
+}
+.card-link:is(:hover, :focus-visible) {
+  background-color: #1a1b20;
+  box-shadow: inset 0 0 0 1px #ffffff32;
+}
+.card-link:is(:hover, :focus-visible) .card-art {
+  filter: saturate(0.44) contrast(0.92);
+}
+.card-link:is(:hover, :focus-visible) h3 svg {
+  transform: translate(12%, -12%);
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-link:is(:hover, :focus-visible) .card-art {
+    transform: translateY(-2px) rotate(6deg);
+  }
+  @supports (animation-timeline: view()) {
+    .card-art {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes lift {
+      from {
+        translate: 0 7px;
+        rotate: -9deg;
+        scale: 0.92;
+      }
+    }
+  }
+}
+.project-install {
+  width: min(92vw, 580px);
+  margin: auto;
+  background: #161619;
+  color: #fafafa;
+  border-radius: 22px;
+  border: 1px solid var(--edge);
+}
+.project-install[open] {
+  animation: enter 0.25s ease-out;
+}
+.project-install::backdrop {
+  background: #050509aa;
+  backdrop-filter: blur(8px);
+}
+.project-details {
+  padding: clamp(18px, 4vw, 32px);
+}
+.project-details > button {
+  float: right;
+  padding: 8px;
+  margin: -4px -6px 0 6px;
+}
+.project-details h3 {
+  font-size: clamp(23px, 3vw, 30px);
+}
+.project-details p {
+  margin-top: 16px;
+}
+.package-install a {
+  font-size: 14px;
+  gap: 4px;
+}
+@media (min-width: 1001px) and (max-width: 1220px),
+  (min-width: 681px) and (max-width: 785px),
+  (max-width: 370px) {
+  .card-stats {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .card-stats > span {
+    gap: 4px;
+  }
+  .project-card {
+    --pad: 18px;
+  }
+  .card-link h3 {
+    font-size: clamp(20px, 1.95vw, 23px);
+  }
+  .card-art {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 1000px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-card {
+    grid-column: span 1;
+  }
+  .project-card[data-compact="false"] {
+    grid-column: span 2;
+  }
+}
+.card-period-short,
+.card-short {
+  display: none;
+}
+@media (max-width: 680px) {
+  .project-grid {
+    gap: 12px;
+  }
+  .project-card {
+    --pad: clamp(18px, 5.4vw, 28px);
+  }
+  .card-link p {
+    margin-bottom: 20px;
+  }
+  .project-card[data-compact="true"] .card-art {
+    display: block;
+    width: clamp(35px, 10vw, 44px);
+    height: auto;
+    margin: 0 0 12px;
+  }
+  .project-card[data-compact="true"] {
+    --pad: clamp(12px, 3.8vw, 22px);
+    border-radius: 16px;
+  }
+  .project-card[data-compact="true"] .card-link {
+    padding-bottom: calc(var(--pad) + 46px);
+  }
+  .project-card[data-compact="true"] .card-link h3 {
+    display: block;
+    font-size: clamp(17px, 4.7vw, 25px);
+    overflow-wrap: anywhere;
+  }
+  .project-card[data-compact="true"] h3 svg {
+    display: inline;
+    vertical-align: baseline;
+  }
+  .project-card[data-compact="true"] .card-summary {
+    display: none;
+  }
+  .project-card[data-compact="true"] .card-link .card-short {
+    display: block;
+    font-size: clamp(13px, 3.45vw, 16px);
+    margin: 7px 0 16px;
+  }
+  .project-card[data-compact="true"] .card-stats {
+    min-height: 18px;
+    flex-wrap: wrap;
+  }
+  .project-card[data-compact="true"] .card-actions {
+    left: var(--pad);
+    margin-left: -6px;
+  }
+  .project-card[data-compact="true"] .card-install {
+    margin-left: auto;
+  }
+}
+
+@container (max-width: 390px) {
+  .card-actions a {
+    width: 30px;
+  }
+  .card-install {
+    margin-left: 3px;
+  }
+  .card-install button:only-child {
+    width: 64px;
+  }
+  .card-install button:only-child svg {
+    display: none;
+  }
+  .card-period {
+    display: none;
+  }
+  .card-period-short {
+    display: inline;
+  }
+  .card-stats {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .card-stats > span {
+    gap: 4px;
+  }
+}
+@container (max-width: 325px) {
+  .card-actions a {
+    width: 27px;
+  }
+  .card-install button:not(:only-child):first-child {
+    width: 53px;
+  }
+  .card-install button + button {
+    width: 24px;
+  }
+  .card-install {
+    font-size: 12px;
+  }
+}
+@container (max-width: 160px) {
+  .card-actions {
+    right: 7px;
+    gap: 0;
+  }
+  .card-actions a {
+    width: 25px;
+  }
+  .card-actions a svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@container (max-width: 160px) or (280px <= width <= 325px) {
+  .card-link .card-stats {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .card-stats svg {
+    width: 12px;
+  }
+}

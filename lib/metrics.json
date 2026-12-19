@@ -1,0 +1,36 @@
+{
+  "github": {
+    "date": "2026-12-19",
+    "stars": {
+      "reactuse": 575,
+      "core": 34,
+      "webcam": 22,
+      "google-recaptcha": 66
+    }
+  },
+  "npm": {
+    "start": "2026-12-11",
+    "end": "2026-12-17",
+    "downloads": {
+      "@siberiacancode/apicraft": 316,
+      "@siberiacancode/fetches": 575,
+      "@siberiacancode/yandex-metrika": 43,
+      "@siberiacancode/eslint": 825,
+      "@siberiacancode/prettier": 375,
+      "@siberiacancode/stylelint": 141,
+      "@siberiacancode/tsconfig": 96,
+      "@siberiacancode/vitest": 367,
+      "@siberiacancode/reactuse": 44973,
+      "@webcam/react": 282,
+      "@webcam/core": 6200,
+      "@google-recaptcha/react": 63831,
+      "@google-recaptcha/core": 63570,
+      "@google-recaptcha/vue": 120,
+      "@siberiacancode/oxfmt": 131,
+      "@siberiacancode/playwright": 50,
+      "@siberiacancode/lefthook": 160,
+      "@siberiacancode/autotest": 44,
+      "@siberiacancode/testids": 13
+    }
+  }
+}

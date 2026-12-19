@@ -1,0 +1,16 @@
+---
+title: fetches.put
+description: Replace a resource with a PUT request.
+---
+
+## Usage
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+const response = await fetches.put('/api/tasks/1', { title: 'Review docs', done: true });
+```
+
+## Parameters
+
+Use a path from your API in place of the example task URL. Pass the body as the second argument and optional request settings as the third.

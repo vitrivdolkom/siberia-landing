@@ -1,0 +1,21 @@
+---
+title: Yandex Metrika
+description: Set up analytics, track page views and send goals with typed Metrika helpers.
+---
+
+## Installation
+
+<Install />
+
+## Add a counter
+
+Pass your counter ID to the script generator. In React, render the script once in your app layout.
+
+```tsx
+import { getYandexMetrikaScript } from '@siberiacancode/yandex-metrika';
+
+export function Counter() {
+  const script = getYandexMetrikaScript('your-counter-id');
+  return <script dangerouslySetInnerHTML={{ __html: script }} />;
+}
+```

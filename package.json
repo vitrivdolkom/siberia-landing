@@ -1,0 +1,38 @@
+{
+  "name": "siberia-landing",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "postinstall": "fumadocs-mdx"
+  },
+  "dependencies": {
+    "@siberiacancode/fetches": "^1.14.3",
+    "@types/mdx": "^2.0.14",
+    "cmdk": "^1.1.1",
+    "fumadocs-core": "^16.18.3",
+    "fumadocs-mdx": "^15.5.3",
+    "fumadocs-ui": "^16.18.3",
+    "geist": "^1.10.0",
+    "lucide-react": "^1.70.0",
+    "next": "16.5.3",
+    "next-themes": "^0.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

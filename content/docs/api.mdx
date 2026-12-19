@@ -1,0 +1,54 @@
+---
+title: fetches.get
+description: Send a GET request and read the typed response.
+---
+
+<Playground>
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+type Project = {
+  name: string;
+  package: string;
+  repository: string;
+};
+
+const { data, status } = await fetches.get<Project>('/api/projects/fetches');
+console.log(status, data.name);
+```
+
+</Playground>
+
+## Installation
+
+<Install />
+
+## Usage
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+const { data } = await fetches.get<{ name: string }>('/api/projects/webcam');
+console.log(data.name);
+```
+
+## Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `endpoint` | `string` | The URL or path to request. |
+| `options` | `object` | Optional headers, query parameters and parsing options. |
+
+## Returns
+
+A promise that resolves to a response with `data`, `status`, `headers` and request metadata.
+
+## Type declarations
+
+```ts
+get<Data, Response = FetchesResponse<Data>>(
+  endpoint: string,
+  options?: Omit<FetchesRequestOptions, 'body'>
+): Promise<Response>
+```

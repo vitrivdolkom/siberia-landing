@@ -1,0 +1,21 @@
+---
+title: Interceptors
+description: Customize requests before they reach the network.
+---
+
+## Request interceptor
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+const api = fetches.create();
+api.interceptors.request.use((config) => {
+  config.headers ??= {};
+  config.headers['X-Client'] = 'docs';
+  return config;
+});
+```
+
+## Next steps
+
+See the [package README](https://github.com/siberiacancode/core/tree/main/packages/fetches) for more examples.

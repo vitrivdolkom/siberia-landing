@@ -1,0 +1,21 @@
+---
+title: Configuration
+description: Share a base URL and headers across requests.
+---
+
+## Create a client
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+const api = fetches.create({
+  baseURL: '/api',
+  headers: { Accept: 'application/json' }
+});
+```
+
+## Make a request
+
+```ts
+const response = await api.get('/projects/fetches');
+```

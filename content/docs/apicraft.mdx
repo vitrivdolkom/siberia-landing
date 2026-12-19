@@ -1,0 +1,34 @@
+---
+title: Apicraft
+description: Generate types, requests and hooks from your OpenAPI spec in one command.
+---
+
+## Installation
+
+<Install />
+
+## Configure the generator
+
+Save your OpenAPI schema as `api.yaml` and create `apicraft.config.ts` in the same directory.
+
+```ts
+import { apicraft } from '@siberiacancode/apicraft';
+
+export default apicraft([
+  {
+    input: 'api.yaml',
+    output: 'generated/api',
+    instance: 'fetches',
+    nameBy: 'path',
+    groupBy: 'tags'
+  }
+]);
+```
+
+## Generate a client
+
+```bash
+npx apicraft generate
+```
+
+Run the command again when the schema changes. The generated requests use [Fetches](/docs).

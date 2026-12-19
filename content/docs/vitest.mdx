@@ -1,0 +1,21 @@
+---
+title: Vitest
+description: Start new test suites with a shared Vitest configuration.
+---
+
+## Installation
+
+<Install />
+
+## Configuration
+
+Create `vitest.config.ts` in your project root.
+
+```ts
+import { vitest } from '@siberiacancode/vitest';
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: { ...vitest }
+});
+```

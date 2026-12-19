@@ -1,0 +1,16 @@
+---
+title: fetches.patch
+description: Update selected fields with a PATCH request.
+---
+
+## Usage
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+const response = await fetches.patch('/api/tasks/1', { done: true });
+```
+
+## Parameters
+
+Use a path from your API in place of the example task URL. Pass the body as the second argument and optional request settings as the third.

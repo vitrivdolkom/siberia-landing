@@ -1,0 +1,18 @@
+---
+title: ESLint
+description: Share lint rules across projects with options for TypeScript and Storybook.
+---
+
+## Installation
+
+<Install />
+
+## Configuration
+
+Create `eslint.config.mjs` in your project root.
+
+```js
+import { eslint } from '@siberiacancode/eslint';
+
+export default eslint({ typescript: true });
+```

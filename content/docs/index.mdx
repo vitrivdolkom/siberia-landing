@@ -1,0 +1,40 @@
+---
+title: Fetches
+description: A lightweight HTTP client for typed requests and responses.
+---
+
+<Playground>
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+type Project = {
+  name: string;
+  package: string;
+  repository: string;
+};
+
+const { data, status } = await fetches.get<Project>('/api/projects/fetches');
+console.log(status, data.name);
+```
+
+</Playground>
+
+## Installation
+
+<Install />
+
+## Quick start
+
+Select a project above to try a local API request. The response includes the package name and its GitHub repository.
+
+```ts
+import fetches from '@siberiacancode/fetches';
+
+const { data } = await fetches.get('/api/projects/reactuse');
+```
+
+## Next steps
+
+- [Configure a client](/docs/configuration) to reuse headers and a base URL.
+- [Explore fetches.get](/docs/api) for request options and response types.

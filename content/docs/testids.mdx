@@ -1,0 +1,31 @@
+---
+title: Test IDs
+description: Generate and validate test IDs from a single YAML schema.
+---
+
+## Installation
+
+<Install />
+
+## Define selectors
+
+Create `testids.yaml` at the root of your project.
+
+```yaml
+clickable:
+  button:
+    - next
+    - prev
+```
+
+## Generate constants
+
+```bash
+npx testids generate
+```
+
+The default output is `src/constants/testids.ts`. Import `TESTIDS` from that file to reference the button in your component.
+
+```tsx
+<button data-testid={TESTIDS.clickable.button.next}>Next</button>
+```

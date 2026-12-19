@@ -1,0 +1,10 @@
+{
+  "title": "Siberia Can Code",
+  "pages": [
+    "---Fetches---", "index", "installation", "configuration",
+    "---Request Methods---", "api", "post", "put", "patch", "delete",
+    "---Guides---", "parsing", "interceptors",
+    "---Packages---", "apicraft", "autotest", "testids", "yandex-metrika",
+    "---Tools---", "eslint", "lefthook", "oxfmt", "playwright", "prettier", "stylelint", "tsconfig", "vitest"
+  ]
+}

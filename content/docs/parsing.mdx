@@ -1,0 +1,16 @@
+---
+title: Response parsing
+description: Choose how to read a response body.
+---
+
+## Content type
+
+Fetches selects a parser based on the response’s `Content-Type` header.
+
+## Explicit format
+
+```ts
+const { data } = await fetches.get('/api/projects/fetches', {
+  parse: 'json'
+});
+```

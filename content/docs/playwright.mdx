@@ -1,0 +1,23 @@
+---
+title: Playwright
+description: Mock requests, wait for responses and capture browser snapshots.
+---
+
+## Installation
+
+<Install />
+
+## Mock a response
+
+In a Playwright project with a configured base URL, register a mock before navigating to the page that requests the user.
+
+```ts
+import { test } from '@playwright/test';
+import { mockResponse, snapshot } from '@siberiacancode/playwright';
+
+test('home page', async ({ page }) => {
+  await mockResponse(page, { path: '/api/user', body: { id: 1 } });
+  await page.goto('/');
+  await snapshot(page, 'home-page');
+});
+```

@@ -1,0 +1,27 @@
+---
+title: Autotest
+description: Describe test cases with typed steps, priorities and expected results.
+---
+
+## Installation
+
+<Install />
+
+## Define test cases
+
+Give each case a unique name. Each step pairs an action with its expected results.
+
+```ts
+import { createTestCases } from '@siberiacancode/autotest';
+
+export const cases = createTestCases([
+  {
+    name: 'Sign in',
+    priority: 'High',
+    state: 'Ready',
+    steps: [
+      { action: 'Open the login page', expected: ['The form is visible'] }
+    ]
+  }
+]);
+```

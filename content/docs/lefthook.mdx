@@ -1,0 +1,29 @@
+---
+title: Lefthook
+description: Run formatting and lint checks on staged files before each commit.
+---
+
+## Installation
+
+<Install />
+
+## Extend the shared hooks
+
+Add the following to `lefthook.yml`.
+
+```yaml
+extends:
+  - node_modules/@siberiacancode/lefthook/lefthook.yml
+```
+
+## Register the hooks
+
+Add a prepare script to your existing `package.json` so Lefthook registers the hooks on installation.
+
+```json
+{
+  "scripts": {
+    "prepare": "lefthook install"
+  }
+}
+```
